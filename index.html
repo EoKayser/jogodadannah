@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Você me ama?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to bottom, #ff9a9e, #fecfef);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+        h1 {
+            font-size: 4em;
+            margin-bottom: 40px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0%, 50%, 100% { transform: scale(1); }
+            25%, 75% { transform: scale(1.1); }
+        }
+        .buttons {
+            display: flex;
+            gap: 40px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-family: 'Roboto', sans-serif;
+            background: #fff;
+            border: 2px solid #ff6b9d;
+            border-radius: 25px;
+            color: #ff6b9d;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        button:hover {
+            background: #ff6b9d;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        #sim:hover {
+            background: #4CAF50;
+            border-color: #4CAF50;
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+                margin-bottom: 30px;
+            }
+            .buttons {
+                gap: 20px;
+            }
+            button {
+                padding: 15px 25px;
+                font-size: 1.1em;
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Você me ama?</h1>
+    <div class="buttons">
+        <button id="sim">Sim</button>
+        <button id="nao">Não</button>
+    </div>
+    <script>
+        const simBtn = document.getElementById('sim');
+        simBtn.addEventListener('click', () => {
+            window.location.href = 'sim.html';
+        });
+        const naoBtn = document.getElementById('nao');
+        const moveButton = () => {
+            naoBtn.style.position = 'absolute';
+            naoBtn.style.left = Math.random() * (window.innerWidth - naoBtn.offsetWidth) + 'px';
+            naoBtn.style.top = Math.random() * (window.innerHeight - naoBtn.offsetHeight) + 'px';
+        };
+        naoBtn.addEventListener('click', moveButton);
+        naoBtn.addEventListener('touchstart', moveButton);
+    </script>
+</body>
+</html>
